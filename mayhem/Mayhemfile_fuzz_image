@@ -1,0 +1,10 @@
+project: savantenvs/spiffs
+target: fuzz_image
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_image/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_image
+    libfuzzer: true
+    timeout: 5

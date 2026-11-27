@@ -1,0 +1,11 @@
+project: savantenvs/spiffs
+target: afl_test
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/afl_test/testsuite
+
+cmds:
+  # upstream's AFL target (FUZZING.md): reads the op-stream from stdin
+  - cmd: /mayhem/mayhem/out/linux_spiffs_test_afl -f afl_test
+    afl: true
+    timeout: 5
